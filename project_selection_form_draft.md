@@ -1,5 +1,5 @@
-# revised version
-Selection closes **Monday 16 November 2026**.
+# project topic desciption
+As submitted to the university.
 
 ## 1. Names of the Group Members
 Stähle Joscha; Ueda Hiromichi; Wille Louise; Spinelli Mattia
