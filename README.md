@@ -7,6 +7,7 @@ Research question: how do the structure and resilience of the global trade netwo
 ## Structure
 - `build_networks.ipynb`: loads BACI 2024, checks the data, builds the four network layers and writes them as GML. Run it from the repository root (or in Colab, see the path cell).
 - `analysis_layers.ipynb`: part 1 of the analysis, each layer separately (basic properties, distributions, concentration, clustering and assortativity against randomisation, centrality, robustness). Reads only the GML files; runtime about 3 minutes.
+- `project_selection_form_draft.md`: project description as submitted in the selection form (November 2026).
 - `figures/`: figures written by the analysis notebooks.
 - `network_gml/`: the four layers for 2024 (directed, weighted; edge weight = trade value in thousand USD). All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes.
 
