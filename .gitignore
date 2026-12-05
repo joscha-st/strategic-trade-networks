@@ -1,0 +1,15 @@
+# Raw BACI data (large, download from CEPII, see README)
+baci_data/
+*.zip
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
