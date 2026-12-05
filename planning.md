@@ -2,6 +2,27 @@
 
 Scope: the trade networks of the oil, semiconductor and defense industries, compared with each other and with a baseline (all trade). First step: the **oil network, 2024**, used to agree on the analysis framework.
 
+## Status (2026-12-05)
+
+**Built** (`build_networks.ipynb`): all four layers on a common set of 226 country nodes. Oil `270900`; semiconductors `8541`, `8542` without solar cells and LEDs (`854142`, `854143`, `854160`); defense chapter 93, `871000`, `890610`; all goods. Some facts further down (e.g. `DEFENSE_CODE = []`, "baseline not built yet") predate this.
+
+**Done, all weighted** (`analysis_layers.ipynb`, `robustness_focus.ipynb`):
+- A: strength distributions, weighted reciprocity, Barrat weighted clustering, strength assortativity and weighted $k_{nn}$; z-scores against two null models (values reshuffled; directed edge swap + values reshuffled); bow-tie with value shares (all links and links of at least 1 m USD).
+- B: export and import HHI, $N^{\mathrm{eff}}$, weighted PageRank, CheiRank and betweenness ($d = 1/w$), Spearman and Kendall against strength, rank-disagreement table.
+- D: random vs targeted removal on trade value; exporter attack with supply retained $S$ (= $\Psi$), weighted global efficiency and share of importers losing more than half of their supply; random failure with and without the key exporter; single-exporter removal; scenarios (Taiwan, Gulf exporters, USA in defense, others); demand side; indirect exposure through intermediaries (semiconductors).
+- Not done yet: C (communities), E (multiplex), strength-preserving null models (CReMA), binary SCC attack curve, GDP / distance data, SIPRI.
+
+**Three findings from the figures**
+
+![Exporter attack](figures/p2_attack_sequence.png)
+Removing the three largest exporters leaves semiconductor importers with 46% of their supply, against 98.5% after three random removals, and the efficiency falls fastest where the removed exporter is also a connector (USA in defense: 52% after one removal).
+
+![Single-exporter removal](figures/p2_single_removal.png)
+The largest suppliers Taiwan and Saudi Arabia cut supply but hardly connectivity, while one hub per layer holds the others together (USA in oil 38% and defense 47%, China in all goods 27% and semiconductors 16%).
+
+![Supplier diversity](figures/p2_supplier_diversity.png)
+Relevant importers of oil and arms have a median of 3.6 effective suppliers against 11.6 for all goods, so the strategic layers have far less redundancy.
+
 ---
 
 # Data
@@ -69,6 +90,16 @@ Discussed as the defense data source; not yet adopted. Source: [SIPRI Arms Trans
 - **GDP gaps.** 9 of the 167 nodes have no 2024 GDP in WDI: AIA, COK, CUB, GIB, GRL, S19 ("Other Asia, nes"), SHN, SSD, VGB. Drop them, impute them, or use another source (e.g. IMF WEO)?
 - **Units.** BACI is in k USD and GDP is in USD; convert once, at load time. Null models with integer weights (WRG, DWCM, DECM) depend on the unit.
 
+**Answers so far (2026-12-05)**
+- HS codes: crude only (`270900`); semiconductors `8541`, `8542` without solar cells and LEDs (`854142`, `854143`, `854160`); defense chapter 93, `871000` (tanks), `890610` (warships). Chapter 93 includes civilian firearms (stated as a limitation).
+- Tiny flows: no threshold; all measures are weighted, so tiny flows carry almost no weight. Thresholds only where a measure is binary: bow-tie repeated with links of at least 1 m USD; "relevant" importers and exporters (at least 0.1% of the layer) for counts of affected countries.
+- Baseline: built (all goods, 226 nodes, 28'909 edges). All layers share the same 226 country nodes; countries without trade in a layer are isolates.
+- Re-export hubs: handled through the indirect exposure measure (D) for semiconductors; connectivity loss shows that transit hubs matter little (Netherlands in oil 3%).
+
+**Worth doing**
+- Time check: rebuild the layers for 2022 and 2023 (same BACI release) and test whether the key results (key exporters, supply loss, redundancy) are stable.
+- Sensitivity of the thresholds: 0.1% for relevant importers (try 0.05% and 0.5%), 1 m USD for the bow-tie.
+
 ---
 
 # Analysis
@@ -86,6 +117,17 @@ What does the network look like as a whole? How heterogeneous are the countries,
 | Do big traders trade with big or with small partners? | directed degree assortativity (4 variants); $k_{nn}$; strength version | SWAP, DBCM; CReMA for strength | $r$ below the null: hub-and-spoke (large exporters serve many small importers). $r$ close to the null: explained by the degree sequence. |
 | Do partners of partners trade with each other? | directed weighted clustering | SWAP, DBCM, CReMA | Clustering above the null: regional groups with closed triangles that degrees and strengths do not explain. |
 | Which countries are sources, core or sinks? | bow-tie region sizes; share of $W$ on edges between regions | SWAP, CReMA | A large IN region means many pure suppliers. The core's share of $W$ shows how much oil circulates among countries that both import and export. |
+| *(added)* Is a weighted analysis needed at all? | value share of the top 1% and 10% of links; binary $\langle C\rangle$ and $r$ against the double-edge swap; binary degree attack vs value attack | SWAP (undirected, course) | Binary measures close to the null and a robust binary giant component, while 1–3 removals halve the trade value: the binary view misses structure and fragility. |
+| *(added)* Do large flows connect large traders? | strength assortativity $r_s$ (log strengths, each link weighted by its value); weighted $s^w_{nn}$ | N1, N2 with observed strengths as fixed node labels | $r_s$ above the null: large flows link large traders. |
+
+**Done (2026-12-05)**, all layers, `analysis_layers.ipynb`:
+- Strength and link-value distributions (CCDF); no power-law fit with about 200 nodes (L06).
+- Binary and weighted reciprocity; Barrat weighted clustering (undirected; the Onnela formula above gives values close to 0 because the weights are extremely heterogeneous); strength assortativity and $s^w_{nn}$.
+- z-scores of $r^w$, $C^w$, $r_s$ and mean import HHI against **N1** (values reshuffled on fixed links) and **N2** (directed edge swap + values reshuffled), 20 samples each. Results: $C^w$ and $r_s$ above both nulls; $r^w$ far above except oil (z = 1.2, one-way flows); import HHI *below* both nulls (importers spread purchases more evenly than random).
+- Bow-tie with value shares, all links and links of at least 1 m USD: only oil has a real bow-tie (23 pure suppliers; half of the value from IN once small flows are dropped).
+- Answers to the open questions: weighted throughout instead of thresholds; strength assortativity on the undirected layer instead of the four directed degree variants; no power-law fit.
+
+**Worth doing**: strength-preserving null (CReMA, needs Python 3.10 or newer); directed degree assortativity variants only as a binary side note.
 
 ### Open questions
 - What are the weighted, directed versions of the course concepts? One option: threshold the weights (from the distribution) and work on the binary or undirected graph. Which threshold?
@@ -103,6 +145,14 @@ Which countries matter, and why? Separate size (strength, degree) from position 
 | Which countries are intermediaries? | weighted directed betweenness with $d_{ij}=w_{ij}^{-\alpha}$ | SWAP, CReMA | Betweenness above the null is brokerage that degrees and strengths do not explain. Read it as re-export, not transit geography. |
 | Which importers and exporters matter, taking their partners' importance into account? | PageRank (importers), CheiRank (exporters); Spearman/Kendall against strength; rank-disagreement table | SWAP, CReMA | High rank correlation with strength: PageRank adds nothing. Disagreements: countries that matter because of whom they trade with. |
 | How dependent is each importer on a single supplier? | $Y_2^{\mathrm{in}}$ (HHI), $N^{\mathrm{eff}}$, $\pi^{\max}$; export-side $Y_2^{\mathrm{out}}$ | CReMA or DECM (most informative), DWCM | $Y_2$ above the null: more concentration than partner count and volume imply, i.e. strategic dependency. Covers imports only, not consumption. |
+
+**Done (2026-12-05)**:
+- Layer-level export and import HHI, effective number, top-1 and top-5 shares.
+- Importer $N^{\mathrm{eff}}$ and $\pi^{\max}$ (importers with more than 90% from one supplier) in `robustness_focus.ipynb`; mean $Y_2^{\mathrm{in}}$ against N1 and N2 (section A).
+- Weighted PageRank, CheiRank and betweenness ($d = 1/w$, i.e. $\alpha = 1$); Spearman and Kendall against $s^{in}$, $s^{out}$ and $s^{in}+s^{out}$; rank-disagreement table. PageRank and CheiRank follow the strengths (Spearman 0.88–0.99); betweenness does not (0.59–0.69).
+- Not done: Opsahl blend, null models for centralities.
+
+**Worth doing**: per-node comparison of betweenness with the N2 ensemble (Week 3 style), to see which connectors are significant; Opsahl blend for $\alpha \in \lbrace 0, 0.5, 1\rbrace$ (cheap).
 
 ### Open questions
 - Are there other measures that make sense (e.g. the core / broker roles from the Week 3 notebook)?
@@ -126,6 +176,8 @@ Do countries form trading blocs, and do the blocs follow geography or the struct
 - What is the null model in our case?
 - Which resolution $\gamma$, and how many seeds?
 
+**Status (2026-12-05)**: not started.
+
 ## D. Robustness
 
 How much of the network and of the oil volume survives if countries drop out, and which countries make importers vulnerable?
@@ -136,6 +188,24 @@ How much of the network and of the oil volume survives if countries drop out, an
 | How much volume is still delivered? | $\Phi(g)$, $\Psi(g)$ for the same removal orders | SWAP + weight shuffle, CReMA | A steep early drop means volume is concentrated in a few exporters. Against the null: is it more concentrated than strengths alone imply? |
 | Which countries make importers vulnerable? | Shahnazi instability × effective share; retained supply of each importer | TBD | Countries with a high score are those whose loss hurts importers the most. |
 | Do shocks propagate? | cascade model (adapted from course) | TBD | Stretch goal. Shows how far damage spreads beyond direct trading partners. |
+| *(added)* How well do the remaining countries stay connected through large flows? | weighted global efficiency $E$ (Latora & Marchiori 2001), link length $w_{\max}/w_{ij}$, normalised by the intact $n(n-1)$ | random failure | $E$ falls more than $\Psi$: the removed exporter was also a connector. |
+| *(added)* How many importers are badly hit? | share of relevant importers (at least 0.1% of the layer) losing more than 50% of their supply | random failure | Network-level count of severe dependency, complementing the value-weighted $\Psi$. |
+| *(added)* Does one key exporter cause a lasting loss? | random failure with and without the key exporter (largest value-weighted supply loss for all others) | – | A gap that persists at every level of further failure. |
+| *(added)* Which exporters are suppliers, which are connectors? | single-exporter removal: supply loss $1-\Psi$ against connectivity loss among the others $\Delta E_{others}$ | – | Above the diagonal: connector; below: pure source. |
+| *(added)* What do concrete scenarios cost, compared with all goods? | $\Psi$, $E$, importers hit, value-weighted $N^{\mathrm{eff}}$ before and after, for countries and groups (Gulf exporters, Taiwan, East Asia, USA in defense, ...) | same removal in the all-goods layer | Ratio of supply lost, strategic layer against all goods. |
+| *(added)* What if buyers drop out? | export loss and share of relevant exporters selling more than 50% to the group (China, APAC importers, USA) | – | Demand-side fragility. |
+| *(added)* How far does a loss reach through intermediaries? | indirect exposure $e_j$ (see Metrics), semiconductors only | – | Own assumption: proportional pass-through. |
+
+**Done (2026-12-05)**, `robustness_focus.ipynb` (exporters removed, effect measured on importers):
+- Exporter attack (largest remaining exporter first) with $\Psi$ (called $S$ in the notebook), $E$ and importers hit; random failure as comparison. Semiconductor importers lose half of their supply after 3 exporters, oil and defense after 5, all goods after 8.
+- All *(added)* rows above. Part 1 also has random vs value attack on the trade value $\Phi$ (undirected, by total trade).
+- Answers to the open questions: volume-based outcomes ($\Psi$) plus weighted efficiency instead of a giant component; first-order damage without rerouting is accepted and stated as a limitation.
+- Not done: binary SCC/WCC curve with initial vs recalculated rankings, Shahnazi measure, cascades.
+
+**Worth doing**:
+- Binary SCC curve for the Week 7 link (one figure, as contrast to the weighted outcomes).
+- Simple substitution model: importers replace lost supply from their remaining suppliers in proportion to their current shares, capped by those suppliers' exports. Gives an upper bound next to the first-order (no rerouting) lower bound.
+- Demand side as a full attack (largest importers first), mirroring the exporter attack.
 
 ### Open questions
 - Can we model cascades? Which model fits trade?
@@ -279,6 +349,15 @@ $$
 
 
 - **Cascades** [course: some cascade models]. Adapting one to trade: *reference TBD*.
+- **Weighted global efficiency** (added, implemented): [Latora & Marchiori (2001)](https://doi.org/10.1103/PhysRevLett.87.198701). With link length $\ell_{ij}=w_{\max}/w_{ij}$ and shortest directed path length $d_{ij}$,
+
+$$
+E(R)=\frac{1}{n_0(n_0-1)}\sum_{i\neq j;\,i,j\notin R}\frac{1}{d_{ij}},
+$$
+
+  where $n_0$ is the number of countries in the intact layer, so $E$ cannot rise when countries are removed. Reported relative to the intact layer. Connectivity loss among the others for a single country $c$: $\Delta E_{others}=1-E_{others}(\text{without } c)/E_{others}(\text{with } c)$.
+- **Importers hit** (added, our definition): share of relevant importers $j\notin R$ (with $s^{in}_j\geq 0.001\,W$) whose retained supply $1-\sum_{i\in R}\pi_{ij}$ is below 0.5.
+- **Indirect exposure** (added, our assumption, semiconductors only): $e_j=\sum_{i\in R}\pi_{ij}+\sum_{k\notin R}\pi_{kj}\sum_{i\in R}\pi_{ik}$, i.e. each intermediary passes on the removed supply in proportion to its own import share from $R$.
 
 ### E. Synthesis / multiplex
 
@@ -300,6 +379,7 @@ $$
 ### Degrees (number of trading partners)
 
 - **SWAP** [course: undirected double-edge swap, Weeks 2, 3, 5]: directed edge swap keeps every $k^{\mathrm{in}}_i$ and $k^{\mathrm{out}}_i$; [Erdős, Miklós & Toroczkai (2010)](https://doi.org/10.37236/338). Weights are lost in the swap, so shuffle them back. That keeps the weight distribution but not the strengths.
+  *Implemented* (N2 in `analysis_layers.ipynb`, own directed swap, 5 swap attempts per link, 20 samples); in the dense all-goods layer only 6% of links can be rewired. The fixed-topology value reshuffle is used as N1.
 - **DBCM** (directed binary configuration model): [Squartini & Garlaschelli (2011)](https://doi.org/10.1088/1367-2630/13/8/083001). Analytic, no sampling needed:
 
 $$
