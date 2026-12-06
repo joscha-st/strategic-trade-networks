@@ -106,6 +106,8 @@ Discussed as the defense data source; not yet adopted. Source: [SIPRI Arms Trans
 - Time check: rebuild the layers for 2022 and 2023 (same BACI release) and test whether the key results (key exporters, supply loss, redundancy) are stable.
 - Sensitivity of the thresholds: 0.1% for relevant importers (try 0.05% and 0.5%), 1 m USD for the bow-tie.
 
+- **Decision deadline:** Either run a single 2024 SIPRI vs. BACI Ch. 93 edge-overlap cross-check, or formally drop SIPRI and keep BACI Ch. 93 (+ `871000`, `890610`) with the civilian-firearms limitation clearly stated.
+
 ---
 
 # Analysis
@@ -128,6 +130,8 @@ What does the network look like as a whole? How heterogeneous are the countries,
 
 **Worth doing**: strength-preserving null (CReMA, needs Python 3.10 or newer); directed degree assortativity variants only as a binary side note.
 
+**Binary vs. weighted contrast (oil, 2024):** On the unweighted oil graph, degree assortativity is strongly negative ($r = -0.254$ vs. $-0.086$ in the configuration model), suggesting a hub-and-spoke structure. Once weighted by trade value, strength assortativity turns positive above the null (large flows link large traders), confirming that ignoring link weights reverses the structural conclusion.
+
 ### Open questions
 - What are the weighted, directed versions of the course concepts? One option: threshold the weights (from the distribution) and work on the binary or undirected graph. Which threshold?
 - Which assortativity variant (out–in, in–out, …) answers the trade question, and should it use degree or strength?
@@ -145,7 +149,9 @@ Which countries matter, and why? Separate size (strength, degree) from position 
 | Which importers and exporters matter, taking their partners' importance into account? | PageRank (importers), CheiRank (exporters); Spearman/Kendall against strength; rank-disagreement table | SWAP, CReMA | High rank correlation with strength: PageRank adds nothing. Disagreements: countries that matter because of whom they trade with. |
 | How dependent is each importer on a single supplier? | $Y_2^{\mathrm{in}}$ (HHI), $N^{\mathrm{eff}}$, $\pi^{\max}$; export-side $Y_2^{\mathrm{out}}$ | CReMA or DECM (most informative), DWCM | $Y_2$ above the null: more concentration than partner count and volume imply, i.e. strategic dependency. Covers imports only, not consumption. |
 
-**Worth doing**: per-node comparison of betweenness with the N2 ensemble (Week 3 style), to see which connectors are significant; Opsahl blend for $\alpha \in \lbrace 0, 0.5, 1\rbrace$ (cheap).
+**Worth doing**: 
+- per-node comparison of betweenness with the N2 ensemble (Week 3 style), to see which connectors are significant; Opsahl blend for $\alpha \in \lbrace 0, 0.5, 1\rbrace$ (cheap).
+- Binary vs. weighted brokerage contrast (oil, 2024): Unweighted betweenness elevates transit/re-export hubs (ZAF, SGP, FRA, CHN, ITA, BEL, ESP) into the top 10 despite mid-tier export volumes, while pure extractors sit at zero betweenness. Weighted single-exporter removal shows these transit hubs barely affect global connectivity (e.g. NLD = 3% vs. USA = 38%), showing why unweighted betweenness overstates minor links.
 
 ### Open questions
 - Are there other measures that make sense (e.g. the core / broker roles from the Week 3 notebook)?
@@ -163,11 +169,15 @@ Do countries form trading blocs, and do the blocs follow geography or the struct
 | Are the blocs geographic? | NMI between the partition and region labels | NMI of null-model partitions against the same labels | High NMI, above the null: geography drives the blocs. |
 | Are oil blocs the same as all-trade blocs? | NMI between the oil and baseline partitions | NMI of null-model partitions | Low NMI: oil-specific relationships that general trade does not show. |
 | Is the partition stable? | NMI across seeds; rerun with $\log(1+w)$ weights; directed vs undirected Louvain | – | Low stability: a few huge flows drive the blocs, or there is no clear bloc structure. |
+| Do different algorithms agree on the blocs? | Compare Louvain against Label Propagation (Week 5 workflow); NMI between algorithms | – | High NMI confirms the blocs are not an artefact of modularity maximisation (and guards against the modularity resolution limit). |
+
+**Implementation note:** Filter out isolate nodes (countries with zero trade in a given layer) before counting communities and computing NMI, so shared isolates across the 226-node layers do not artificially inflate NMI. Lock in World Bank regions (plus OPEC/alliances if needed) as the geographic baseline.
 
 ### Open questions
 - Which predefined labels: continents, World Bank regions, OPEC membership, trade agreements?
 - What is the null model in our case?
 - Which resolution $\gamma$, and how many seeds?
+
 
 ## D. Robustness
 
@@ -192,6 +202,10 @@ How much of the network and of the oil volume survives if countries drop out, an
 - Simple substitution model: importers replace lost supply from their remaining suppliers in proportion to their current shares, capped by those suppliers' exports. Gives an upper bound next to the first-order (no rerouting) lower bound.
 - Demand side as a full attack (largest importers first), mirroring the exporter attack.
 
+**Out of scope / deferred (to avoid over-scoping):**
+- **Shahnazi (2023) local efficiency × instability:** Unresolved formula ambiguities in the paper; $N^{\mathrm{eff}}$, $\Psi$, and weighted global efficiency $E$ already cover importer vulnerability more cleanly.
+- **Full threshold cascade models:** Indirect exposure ($e_j$) already captures second-order shock propagation in semiconductors.
+
 ### Open questions
 - Can we model cascades? Which model fits trade?
 - Are there other measures worth considering?
@@ -199,6 +213,8 @@ How much of the network and of the oil volume survives if countries drop out, an
 - $\Phi$ and $\Psi$ are first-order damage: no rerouting, so buyers of a removed exporter do not find new suppliers. Is that acceptable?
 
 ## E. Synthesis / multiplex
+
+*Deferred until after the core single-layer analyses (A–D) are finalized.*
 
 ---
 
