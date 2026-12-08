@@ -13,3 +13,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Claude Code personal settings
+.claude/settings.local.json

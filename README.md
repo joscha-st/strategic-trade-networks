@@ -37,3 +37,15 @@ Source page: https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37
 Citation: Gaulier, G. and Zignago, S. (2010). BACI: International Trade Database at the Product-Level. The 1994-2007 Version. CEPII Working Paper, N°2010-23.
 
 Shared notebook (Colab): https://colab.research.google.com/drive/1YGPu_AJ2ygYSS2FLCf8M-6LjgCaOn4Ax
+
+## Environment
+
+Managed with [uv](https://docs.astral.sh/uv/): `pyproject.toml` lists the dependencies, `uv.lock` pins exact versions.
+
+- **Setup / after every `git pull`:** `uv sync`, then select the kernel `.venv/bin/python`.
+- **Add or remove packages:** `uv add <pkg>` (`--dev` for tools like ruff), `uv remove <pkg>`. Upgrade with `uv lock --upgrade-package <pkg>`. Never `pip install` into `.venv`: it is not recorded and `uv sync` removes it.
+- **Never edit `uv.lock` by hand.** Only uv writes it; commit it together with `pyproject.toml`. On a merge conflict in `uv.lock`, resolve `pyproject.toml`, then run `uv lock` to regenerate it.
+- **Run commands:** `uv run <cmd>`; global CLI tools with `uv tool install <tool>`.
+- **Lint and format ([ruff](https://docs.astral.sh/ruff/)):** `uv run ruff check --fix .` and `uv run ruff format .`. Commit pure reformatting separately from content changes. *Why ruff?* One fast tool for linting and formatting that also catches real bugs (unused or undefined names) and handles notebooks natively.
+- **Notebook diffs ([nbdime](https://nbdime.readthedocs.io/)):** once per machine, `uv tool install nbdime && nbdime config-git --enable --global`. Then `git diff` and `git merge` work per cell; `nbdiff -s nb.ipynb` shows code changes only, `git difftool --tool=nbdime nb.ipynb` opens a side-by-side view, `git mergetool --tool=nbdime nb.ipynb` resolves conflicts. *Why nbdime?* An `.ipynb` file is JSON with outputs and metadata, so plain git diffs are unreadable and merges break the file; nbdime diffs and merges per cell.
+- **Merge conflicts in notebooks:** never use GitHub's "Resolve conflicts" button on `.ipynb` files (it edits raw JSON and easily breaks the notebook). Resolve locally instead: `git fetch && git merge origin/main` on your branch, then `git mergetool --tool=nbdime <notebook>.ipynb` for each conflicted notebook, `git commit`, `git push`. To avoid conflicts: clear large outputs before committing, agree who edits which notebook, merge `main` into your branch often, and don't edit the same notebook in Colab and git in parallel.
