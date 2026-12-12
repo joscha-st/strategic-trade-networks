@@ -1,0 +1,32 @@
+hs_revision,hs6,product_family,decision,included,rationale,source_labels
+HS2022,930110,Military artillery,include,1,Explicit military category,WCO93
+HS2022,930120,Military launchers and projectors,include,1,Explicit military category,WCO93
+HS2022,930190,Other heading 9301 military weapons,include,1,Explicit military category,WCO93
+HS2022,930591,Parts and accessories for heading 9301 weapons,include,1,Identifiable military weapon parts,WCO93
+HS2022,930690,Other munitions projectiles and parts,exclude,0,Mixed military munitions and non-military projectiles including paintballs; excluded under final specificity rule,WCO93;CBP;CN690
+HS2022,930630,Other cartridges and parts including cases,exclude,0,Military civilian and industrial cartridges and cases inseparable at HS6; excluded under final specificity rule,Census93;CN630
+HS2022,930621,Shotgun cartridges,exclude,0,Mixed uses; not military-specific,Census93
+HS2022,930629,Other shotgun cartridge branch goods and air gun pellets,exclude,0,Mixed parts and recreational products,Census93
+HS2022,930200,Revolvers and pistols,exclude,0,Military/police/civilian uses inseparable,Census93
+HS2022,930310,Muzzle-loading firearms,exclude,0,No military-specific split,Census93
+HS2022,930320,Sporting hunting and target shotguns,exclude,0,Outside selected military-oriented basket,Census93
+HS2022,930330,Sporting hunting and target rifles,exclude,0,Outside selected military-oriented basket,Census93
+HS2022,930390,Other firearms and explosive-charge devices,exclude,0,Mixed devices and uses,Census93
+HS2022,930400,Other arms including air or gas weapons,exclude,0,Mixed uses without military-specific restriction,Census93
+HS2022,930510,Revolver and pistol parts,exclude,0,Inherits mixed-use ambiguity,Census93
+HS2022,930520,Parts for heading 9303 shotguns and rifles,exclude,0,No military-specific split,Census93
+HS2022,930599,Other arms parts and accessories,exclude,0,No military-specific restriction,Census93
+HS2022,930700,Bladed arms and associated articles,exclude,0,Military and other articles inseparable,Census93
+HS2022,360100,Propellant powders,exclude,0,Cannot isolate military powders; sporting pyrotechnic and blasting uses,WCO36;USITC36
+HS2022,360200,Other prepared explosives,exclude,0,Industrial explosives outside scope; military share inseparable,WCO36;USITC36
+HS2022,360310,Safety fuses,exclude,0,No military end-use split; industrial supplies outside scope,WCO36
+HS2022,360320,Detonating cords,exclude,0,No military end-use split; industrial supplies outside scope,WCO36
+HS2022,360330,Percussion caps,exclude,0,Ammunition input type identifiable but military portion inseparable,WCO36
+HS2022,360340,Detonating caps,exclude,0,No military end-use split; industrial supplies outside scope,WCO36
+HS2022,360350,Igniters,exclude,0,No military end-use split; industrial supplies outside scope,WCO36
+HS2022,360360,Electric detonators,exclude,0,No military end-use split; industrial supplies outside scope,WCO36
+HS2022,871000,Armoured fighting vehicles and parts,include,1,Identifiable fighting vehicles and their parts; included under final military-specific goods scope,WCO87
+HS2022,890610,Warships,include,1,Warships separately identified at HS6; included under final military-specific goods scope,WCO89
+HS2022,880521,Air-combat simulators and parts,include,1,Air-combat simulators and their parts specifically identified; military training equipment included,WCO88
+HS2022,880510,Aircraft launching and deck-arresting gear and parts,exclude,0,No explicit military-only restriction at HS6,WCO88
+HS2022,880529,Other ground flying trainers and parts,exclude,0,No military-specific restriction,WCO88
