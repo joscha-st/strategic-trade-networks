@@ -7,7 +7,8 @@ Follow-up from the professor's check-up: review of our current metrics in `plann
 ## 1. New Metrics Suggested by the Professor
 
 ### A. Concentration & Dependency: HHI + Theil Index
-- **HHI ($Y_2$) & $N^{\mathrm{eff}}$ (Barthélemy et al., 2005 — already in `planning.md`, proposed by Joscha):** Standard baseline for trade concentration (confirmed as reasonable at the check-up).
+- **HHI ($Y_2$) & $N^{\mathrm{eff}}$** (Barthélemy et al., 2005 — already in `planning.md`, proposed by Joscha): Standard baseline for trade concentration (confirmed as reasonable at the check-up). For importer $j$ with supplier shares $\pi_{ij} = w_{ij} / s_j^{\mathrm{in}}$:
+
 $$
 \mathrm{HHI}_j = Y_2^{\mathrm{in}}(j) = \sum_i \pi_{ij}^2 \in \left[\frac{1}{k_j^{\mathrm{in}}},\, 1\right], \qquad N_j^{\mathrm{eff}} = \frac{1}{\mathrm{HHI}_j}.
 $$
