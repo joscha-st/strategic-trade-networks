@@ -7,8 +7,7 @@ Follow-up from the professor's check-up: review of our current metrics in `plann
 ## 1. New Metrics Suggested by the Professor
 
 ### A. Concentration & Dependency: HHI + Theil Index
-- **HHI ($Y_2$) & $N^{\mathrm{eff}}$ (Barthélemy et al., 2005 — already in `planning.md`):** Confirmed as a standard baseline for trade concentration. For importer $j$ with supplier shares $\pi_{ij} = w_{ij} / s_j^{\mathrm{in}}$:
-
+- **HHI ($Y_2$) & $N^{\mathrm{eff}}$ (Barthélemy et al., 2005 — already in `planning.md`, proposed by Joscha):** Standard baseline for trade concentration (confirmed as reasonable at the check-up).
 $$
 \mathrm{HHI}_j = Y_2^{\mathrm{in}}(j) = \sum_i \pi_{ij}^2 \in \left[\frac{1}{k_j^{\mathrm{in}}},\, 1\right], \qquad N_j^{\mathrm{eff}} = \frac{1}{\mathrm{HHI}_j}.
 $$
@@ -42,7 +41,7 @@ $$
 | **Global Structure** | Strength distribution, weighted reciprocity, weighted clustering, strength assortativity | Characterize heterogeneity, one-way vs. mutual trade, regional triangles, and whether big traders connect to big or small partners (validated against null models). | **Course (Lectures 2 & 6)** + weighted/directed extensions (Squartini et al., 2013; Barrat et al.) | Done |
 | **Global Structure** | Bow-Tie decomposition (with value shares) | Separate pure suppliers (`IN`), core trading hubs (`SCC`), and pure consumers (`OUT`) in directed trade flows. | **Course (Lecture 3)**; Broder et al. (2000); Vitali et al. (2011) | Done |
 | **Nestedness *(standalone)*** | **Weighted directed nestedness** (WNODF / spectral, vs. null model) | Measure core-periphery hierarchy and explain why different centrality rankings align or diverge across layers and supply-chain tiers. | **Prof check-up** + **Course (Lecture 3)**; Mariani et al. (*Physics Reports*, 2019), `arXiv:1905.07593` | **To add** |
-| **Concentration** | Export & import HHI ($Y_2$), effective partners ($N^{\mathrm{eff}}$) | Quantify how dependent each country is on a handful of suppliers/buyers (redundancy). | Barthélemy et al. (2005) — validated at **Prof check-up** | Done |
+| **Concentration** | Export & import HHI ($Y_2$), effective partners ($N^{\mathrm{eff}}$) | Quantify how dependent each country is on a handful of suppliers/buyers (redundancy). | Barthélemy et al. (2005) — to be validated at **Prof check-up** | Done |
 | **Concentration** | **Theil index** ($T$, $T_{\mathrm{norm}}$) | Complement HHI across the full distribution, compare layers with different $N$, and decompose concentration into *within-group* vs. *between-group* inequality. | **Prof check-up**; Theil (1967) | **To add** |
 | **Node Importance** | In/out-strength, PageRank, CheiRank, weighted betweenness ($d=1/w$), Spearman/Kendall rank comparison | Distinguish raw trade volume from structural brokerage and recursive partner importance; spot "hidden bridges" where rankings disagree. | **Course (Lecture 3)**; Opsahl et al. (2010); Ermann & Shepelyansky (2011) | Done |
 | **Communities** | Directed weighted Louvain ($Q_d$ vs. null), NMI (vs. regions & all-goods) | Detect trading blocs beyond chance and test whether they are driven by geography or industry-specific geopolitics. | **Course (Lecture 5)**; Leicht & Newman (2008); Dugué & Perez (2022) | To do |
