@@ -1,4 +1,4 @@
-# Network layers: final selection (2026-12-11)
+# Network layers: final selection (2026-12-11, defense updated 2026-12-15)
 
 The check-up noted that oil, semiconductors and defense are linked only indirectly. The layers are therefore chosen along the production line of each industry: inputs, the core product and, for oil, the processed product. This document gives the selected layers and the reasons for each. The full list of 51 candidates (current layers, candidates and split layers) with all figures is in `docs/layer_candidates.csv`.
 
@@ -15,13 +15,11 @@ The check-up noted that oil, semiconductors and defense are linked only indirect
 | Semiconductors | Wafers (doped elements for electronics) | upstream: material | 381800 | 17.8 | 88 | 1'578 | 6.3 | JPN 28%, CHN 22%, USA 10% | -18% |
 | Semiconductors | Chip-making equipment | upstream: equipment | 848610, 848620, 848640, 848690 | 127.4 | 157 | 3'130 | 7.2 | JPN 23%, NLD 18%, USA 15% | +2% |
 | Semiconductors | Semiconductors | core | 8541, 8542 without 854142, 854143, 854160 | 988.7 | 222 | 9'431 | 7.7 | S19 23%, CHN 19%, KOR 14% | -15% |
-| Defense | Explosives, propellants, detonators | upstream: input | 3601, 3602, 3603 | 5.3 | 109 | 1'869 | 17.7 | USA 17%, CAN 8%, CZE 7% | +42% |
-| Defense | Military weapons and their parts | core | 9301, 930591 | 5.4 | 82 | 1'000 | 7.8 | KOR 25%, USA 20%, POL 12% | +88% |
-| Defense | Ammunition | core | 9306 | 17.4 | 112 | 2'478 | 9.4 | USA 25%, BGR 14%, POL 11% | +112% |
-| Defense | Armoured vehicles and warships | core | 871000, 890610 | 7.9 | 76 | 792 | 8.2 | USA 22%, CAN 18%, KOR 17% | +61% |
-| Defense | Unmanned aircraft (drones) | system, dual use | 8806 | 6.7 | 146 | 2'489 | 3.9 | CHN 49%, HKG 9%, NLD 6% | +151% |
+| Semiconductors | Semiconductor inputs, combined (alternative) | upstream: combined | 280461, 381800, 848610, 848620, 848640, 848690 | 148.8 | 160 | 3'410 | 7.7 | JPN 23%, NLD 15%, USA 15% | -3% |
+| Defense | Military goods: weapons, armoured vehicles, warships, air-combat simulators, drones | core | 930110, 930120, 930190, 930591, 871000, 890610, 880521, 8806 | 20.1 | 150 | 3'035 | 11.3 | CHN 17%, USA 16%, KOR 14% | +90% |
+| Defense | Ammunition and explosives (propellants, detonators) | core and upstream input, mixed use | 9306, 3601, 3602, 3603 | 22.8 | 130 | 3'141 | 11.8 | USA 23%, BGR 11%, POL 9% | +90% |
 
-Effective exporters = $1/HHI$ of export shares (lower is more concentrated). Taiwan appears in BACI as `S19`. In total 12 layers.
+Effective exporters = $1/HHI$ of export shares (lower is more concentrated). Taiwan appears in BACI as `S19`. In total 10 layers: 9 layers for the multiplex and `semi_upstream` as an alternative to its three parts (stacking it with them would count the same flows twice). Layer names in `network_gml/` and the full index with sizes: `network_gml/layers.csv`.
 
 ## 2. Why production lines
 
@@ -62,18 +60,21 @@ Overlap between two layers is measured as the weighted Jaccard similarity of the
   - Importers are concentrated (5.8 effective importers).
   - Specific HS heading (8486); flat-panel equipment (848630) is excluded.
 - **Semiconductors (core):** unchanged; solar cells and piezo-electric crystals stay excluded.
+- **Semiconductor inputs, combined (alternative, 2026-12-15):** polysilicon, wafers and chip-making equipment in one layer. It gives one upstream layer of a size comparable to the others (3'410 links instead of 595 for polysilicon), at the cost of mixing materials and equipment; equipment is 86% of its value, so the combined layer mostly follows the equipment trade. Use either this layer or its three parts, not both.
 
 ### 3.3 Defense
 
-The former combined layer (chapter 93, 871000, 890610) is replaced by its military parts plus two related layers. Keeping the combined layer as well would count the same flows twice, and it contained civilian firearms.
+**Decision (2026-12-15):** the defense layers combine the military-specific selection in `docs/defense_dataset_selection.md` (Mattia) with the production-line view of this document. The former combined layer (chapter 93, 871000, 890610) is dropped: keeping it would count the same flows twice, and it contained civilian firearms.
 
-- **Military weapons (9301, 930591):** the military part of chapter 93; grew by 88% from 2022 to 2024.
-- **Ammunition (9306):** largest part of the former layer; doubled since 2022 (+112%). Caveat: includes civilian ammunition.
-- **Armoured vehicles and warships (871000, 890610):** major platforms with a specific code. Caveat: few and lumpy deliveries (792 links), single contracts dominate.
-- **Explosives, propellants, detonators (3601–3603):** direct input to ammunition (overlap with the former defense layer 0.14). Caveat: a large share is mining explosives.
-- **Drones (8806):** the fastest-growing layer (+151%).
-  - Limitation: the code mostly records consumer and commercial drones (China 49% of exports). Military drones are often not reported in customs data or are delivered as government transfers.
-  - Relevance: civilian and commercial drones are increasingly used in warfare, both directly and as a source of components; the war in Ukraine is the main example (external context, not from the data). The civilian drone trade is therefore relevant to defense supply in itself.
+- **Military goods (core):** the seven military-specific HS6 codes of the defense selection (military weapons 930110, 930120, 930190 and their parts 930591; armoured fighting vehicles 871000; warships 890610; air-combat simulators 880521) plus drones (8806).
+  - The seven codes alone: 13.5 bn USD, 96 exporters, 1'429 links (USA 21%, KOR 20%, CAN 11%).
+  - Drones are added to this layer because civilian and commercial drones are increasingly used in warfare, both directly and as a source of components; the war in Ukraine is the main example (external context, not from the data).
+  - Limitation: 8806 mostly records consumer and commercial drones (China 49% of drone exports), and military drones are often not reported in customs data. With drones, China becomes the largest exporter of the layer (17%, ahead of the USA with 16%); drones are 6.7 of the 20.1 bn USD. Results for this layer should be checked with and without 8806.
+  - Caveat: armoured vehicles and warships are few and lumpy deliveries; single contracts dominate.
+- **Ammunition and explosives (9306, 3601–3603), mixed use (merged 2026-12-15):** ammunition and its direct inputs (propellants, explosives, detonators) in one layer; ammunition is 77% of its value. 22.8 bn USD, +90% since 2022.
+  - Kept apart from the core layer because 930690 and 930630 also contain civilian and industrial products (e.g. paintballs, industrial cartridges) that cannot be separated at HS6.
+  - Caveat: a large share of 3601–3603 is mining and industrial explosives.
+  - Separately, the two parts would be ammunition 17.4 bn USD (2'478 links) and explosives 5.3 bn USD (1'869 links, overlap with the former defense layer 0.14).
 
 ## 4. Not selected or open
 
@@ -92,4 +93,4 @@ The former combined layer (chapter 93, 871000, 890610) is replaced by its milita
 
 - Trade values follow prices (oil and gas fell after 2022); all layers use 2024.
 - BACI reconciles exporter and importer reports; confidential flows (arms, rare materials) are under-recorded.
-- The current notebooks use the former defense layer; part 1 and the robustness analysis need to be rerun on the new layers.
+- The networks of all 10 layers are built by `build_networks.ipynb` and stored in `network_gml/`. The part 1 and robustness notebooks of the former four layers are in `archive/v1_four_layers/` and need to be rerun on the new layers.

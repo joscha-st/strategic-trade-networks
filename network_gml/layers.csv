@@ -1,0 +1,11 @@
+layer,industry,stage,label,hs_include,hs_exclude,n_hs6_codes,nodes,active nodes,edges,density,total value (bn USD),effective exporters,top-5 exporter share,top-5 exporters
+all_goods,baseline,baseline,All goods,all,,5609,226,226,28909,0.5685,2.294e+04,20.97,0.3708,"CHN, USA, DEU, JPN, KOR"
+oil_crude,oil,core,Crude oil,270900,,1,226,167,1243,0.02444,1324,15.01,0.4971,"SAU, RUS, USA, ARE, CAN"
+oil_refined,oil,downstream,Refined petroleum products,2710,,1,226,225,9278,0.1825,883.6,21.5,0.3727,"USA, IND, SGP, KOR, NLD"
+semi_polysilicon,semiconductors,upstream: material,Polysilicon,280461,,1,226,113,595,0.0117,3.614,4.424,0.9046,"DEU, USA, CHN, MYS, JPN"
+semi_wafers,semiconductors,upstream: material,Wafers,381800,,1,226,158,1578,0.03103,17.83,6.317,0.7423,"JPN, CHN, USA, S19, KOR"
+semi_equipment,semiconductors,upstream: equipment,Chip-making equipment,848610 848620 848640 848690,,4,226,198,3130,0.06155,127.4,7.224,0.7529,"JPN, NLD, USA, SGP, KOR"
+semi_chips,semiconductors,core,Semiconductors (without solar cells and piezo crystals),8541 8542,854142 854143 854160,14,226,226,9431,0.1855,988.7,7.689,0.7239,"S19, CHN, KOR, MYS, SGP"
+semi_upstream,semiconductors,upstream: combined (alternative),"Semiconductor inputs: polysilicon, wafers, chip-making equipment",280461 381800 848610 848620 848640 848690,,6,226,205,3410,0.06706,148.8,7.658,0.727,"JPN, NLD, USA, SGP, CHN"
+def_military,defense,core,"Military goods: weapons, armoured vehicles, warships, combat simulators, drones",930110 930120 930190 930591 871000 890610 880521 8806,,18,226,205,3035,0.05969,20.11,11.25,0.5898,"CHN, USA, KOR, CAN, POL"
+def_ammunition_explosives,defense,"core and upstream input, mixed use","Ammunition and explosives (propellants, detonators)",9306 3601 3602 3603,,12,226,211,3141,0.06177,22.76,11.76,0.516,"USA, BGR, POL, KOR, ROU"

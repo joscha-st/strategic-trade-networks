@@ -3,6 +3,8 @@
 Date: 11 December 2026  
 Project: A Network View of Strategic Industries
 
+> **Team decision (2026-12-15):** the seven codes below form the core layer `def_military`, extended by drones (8806). Ammunition (9306) and explosives (3601–3603) are kept together as one further layer marked as mixed use (`def_ammunition_explosives`). Reasons and figures: `docs/layer_candidates.md`, section 3.3. The text below is the original selection.
+
 ## Selection rule and data
 
 Include only **military-specific product categories identifiable at HS6**. Exclude categories that combine military products with civilian, sporting, recreational or industrial goods. The resulting layer is labelled **military-specific goods trade**; “Defense” can remain the short label in figures.

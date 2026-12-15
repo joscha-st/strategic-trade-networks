@@ -2,24 +2,38 @@
 
 Network Science HS26 final project (UZH): Stähle Joscha; Ueda Hiromichi; Wille Louise; Spinelli Mattia.
 
-Research question: how do the structure and resilience of the global trade networks for crude oil, semiconductors and defense differ from one another, and how fragile are these networks?
+Research question: how do the structure and resilience of the global trade networks for oil, semiconductors and defense differ from one another, and how fragile are these networks? Each industry is split into layers along its production line.
 
 ## Structure
-- `build_networks.ipynb`: loads BACI 2024, checks the data, builds the four network layers and writes them as GML. Run it from the repository root (or in Colab, see the path cell).
-- `analysis_layers.ipynb`: part 1, each layer separately and weighted (why weighted, weighted reciprocity, strength distributions, concentration, weighted clustering and assortativity, z-scores against two null models, bow-tie structure, weighted PageRank, CheiRank and betweenness with rank comparison, robustness of the trade value). Reads only the GML files; runtime about 3 minutes.
-- `robustness_focus.ipynb`: part 2, what happens to each network when exporters drop out, measured on the importers. Exporter attack with supply retained, weighted global efficiency and share of importers hit (each removed exporter marked), random failure with and without the key exporter of each layer, single-exporter removal (supply loss against connectivity loss among the other countries), supply redundancy, network-level scenarios (Taiwan, Gulf exporters, USA in defense and others), demand side (APAC importers), indirect exposure through intermediaries; appendix with rankings and the data-based selection rationale. Runtime about 2 minutes.
-- `project_selection_form_draft.md`: project description as submitted in the selection form (November 2026).
-- `figures/`: figures written by the analysis notebooks.
-- `network_gml/`: the four layers for 2024 (directed, weighted; edge weight = trade value in thousand USD). All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes.
+- `build_networks.ipynb`: loads BACI 2024, checks the data, builds the 10 network layers and writes them as GML together with the index `layers.csv`. Run it from the repository root (or in Colab, see the path cell); runtime under 1 minute.
+- `network_gml/`: the 10 layers for 2024 (directed, weighted; edge weight = trade value in thousand USD), one file `<layer>_network_2024.gml` per layer. All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes. `layers.csv` lists every layer with industry, stage, HS codes, size and concentration.
+- `docs/`: layer selection (`layer_candidates.md` with the candidate table and scripts, `defense_dataset_selection.md` with `defense_hs22_selection.csv`), null-model proposal (`null_models.md`), metrics (`metrics_talking_points.md`).
+- `test_nemtropy.ipynb`: first test of the NEMtropy null models.
+- `archive/`: earlier work, see `archive/README.md` (planning documents, the former four-layer networks with their part 1 and robustness notebooks and figures).
+
+Load a layer:
+
+```python
+import networkx as nx
+g = nx.read_gml("network_gml/oil_crude_network_2024.gml")  # DiGraph, edge attribute "weight"
+```
 
 ## Layers (2024)
 
-| Layer | HS codes | Active nodes | Edges | Value (bn USD) |
-|---|---|---|---|---|
-| All goods | all products | 226 | 28'909 | 22'944 |
-| Oil | 270900 | 167 | 1'243 | 1'324 |
-| Semiconductors | 8541, 8542 without 854142, 854143, 854160 | 226 | 9'431 | 989 |
-| Defense | chapter 93, 871000, 890610 | 216 | 4'248 | 37 |
+Selected along the production line of each industry; reasons in `docs/layer_candidates.md`. `semi_upstream` combines the three semiconductor input layers: use it instead of them, not together with them, since stacking would count the same flows twice.
+
+| Layer | Industry, stage | HS codes | Active nodes | Edges | Value (bn USD) |
+|---|---|---|---|---|---|
+| `all_goods` | baseline | all products | 226 | 28'909 | 22'944 |
+| `oil_crude` | oil, core | 270900 | 167 | 1'243 | 1'324 |
+| `oil_refined` | oil, downstream | 2710 | 225 | 9'278 | 884 |
+| `semi_polysilicon` | semiconductors, upstream material | 280461 | 113 | 595 | 3.6 |
+| `semi_wafers` | semiconductors, upstream material | 381800 | 158 | 1'578 | 17.8 |
+| `semi_equipment` | semiconductors, upstream equipment | 848610, 848620, 848640, 848690 | 198 | 3'130 | 127.4 |
+| `semi_chips` | semiconductors, core | 8541, 8542 without 854142, 854143, 854160 | 226 | 9'431 | 988.7 |
+| `semi_upstream` | semiconductors, upstream combined (alternative to the three layers above) | 280461, 381800, 848610, 848620, 848640, 848690 | 205 | 3'410 | 148.8 |
+| `def_military` | defense, core | 930110, 930120, 930190, 930591, 871000, 890610, 880521, 8806 | 205 | 3'035 | 20.1 |
+| `def_ammunition_explosives` | defense, core and upstream input (mixed use) | 9306, 3601, 3602, 3603 | 211 | 3'141 | 22.8 |
 
 Taiwan appears in BACI as "Other Asia, nes" (ISO3 `S19`).
 
