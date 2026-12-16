@@ -11,5 +11,6 @@ Earlier work, kept for reference. Not maintained; the current layers are in `net
   - `analysis_layers.ipynb`: part 1 (weighted structure, null models N1 and N2, bow-tie, centrality, robustness of trade value).
   - `robustness_focus.ipynb`: part 2 (exporter removal measured on the importers, scenarios).
   - `figures/`: figures written by both notebooks.
+- `test_nemtropy.ipynb`: first test of the NEMtropy null models (DBCM, CReMA) on crude oil 2024: solver choice, sample size, unit invariance. Its conclusions are used in `build_null_models.ipynb`. Run it from the repository root.
 
 The two notebooks read `network_gml/` and write `figures/` relative to the repository root. To rerun them on the old layers, set `GML_DIR` to `archive/v1_four_layers/network_gml`; to use them for the new layers, copy them back to the root and update the layer names.

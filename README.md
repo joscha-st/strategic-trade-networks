@@ -6,17 +6,45 @@ Research question: how do the structure and resilience of the global trade netwo
 
 ## Structure
 - `build_networks.ipynb`: loads BACI 2024, checks the data, builds the 10 network layers and writes them as GML together with the index `layers.csv`. Run it from the repository root (or in Colab, see the path cell); runtime under 1 minute.
-- `network_gml/`: the 10 layers for 2024 (directed, weighted; edge weight = trade value in thousand USD), one file `<layer>_network_2024.gml` per layer. All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes. `layers.csv` lists every layer with industry, stage, HS codes, size and concentration.
+- `network_gml/observed/`: the 10 layers for 2024 (directed, weighted; edge weight = trade value in thousand USD), one file `<layer>_2024.gml` per layer. All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes. `layers.csv` lists every layer with industry, stage, HS codes, size and concentration.
 - `docs/`: layer selection (`layer_candidates.md` with the candidate table and scripts, `defense_dataset_selection.md` with `defense_hs22_selection.csv`), null-model proposal (`null_models.md`), metrics (`metrics_talking_points.md`).
-- `test_nemtropy.ipynb`: first test of the NEMtropy null models.
-- `archive/`: earlier work, see `archive/README.md` (planning documents, the former four-layer networks with their part 1 and robustness notebooks and figures).
+- `build_null_models.ipynb`: fits the DBCM and CReMA null models to every layer, saves 400 samples of each to `network_gml/null_models/` and checks that they keep degrees and strengths on average. Runtime under 1 minute; existing ensembles are kept unless `OVERWRITE = True`.
+- `src/null_models.py`: file paths, fitting, sampling and `load_ensemble` for the null-model files.
+- `archive/`: earlier work, see `archive/README.md` (planning documents, the former four-layer networks with their part 1 and robustness notebooks and figures, the first NEMtropy test).
 
 Load a layer:
 
 ```python
 import networkx as nx
-g = nx.read_gml("network_gml/oil_crude_network_2024.gml")  # DiGraph, edge attribute "weight"
+g = nx.read_gml("network_gml/observed/oil_crude_2024.gml")  # DiGraph, edge attribute "weight"
 ```
+
+## Null-model ensembles
+
+```
+network_gml/
+├── layers.csv
+├── observed/{layer}_{year}.gml
+└── null_models/
+    ├── fits.csv                                fit quality, seed and file per layer and model
+    ├── SHA256SUMS                              checksums of all .npz files
+    ├── dbcm/{layer}_{year}_dbcm_fit.npz        fitted parameters
+    ├── dbcm/{layer}_{year}_dbcm_n400.npz       400 samples (links only)
+    ├── crema/{layer}_{year}_crema_fit.npz
+    └── crema/{layer}_{year}_crema_n400.npz     400 samples (links + values in thousand USD)
+```
+
+DBCM samples are for binary metrics, CReMA samples for weighted metrics (see `docs/null_models.md`). The `.npz` files are the shared ensemble: everyone uses the committed files rather than regenerating them. Check your copy with `cd network_gml/null_models && shasum -a 256 -c SHA256SUMS`.
+
+```python
+from src.null_models import load_ensemble
+ens = load_ensemble("oil_crude", "crema")  # or "dbcm"
+g0 = ens.to_digraph(0)                     # sample 0 as nx.DiGraph, nodes and attributes as observed
+A0 = ens.matrix(0)                         # sample 0 as dense array, node order ens.nodes
+ens.marginals()["s_out"]                   # out-strengths of all samples, shape (400, N)
+```
+
+The files store only the countries with trade in the layer (`ens.nodes`, the index order of `matrix` and `marginals`). `ens.to_digraph(i)` and `ens.to_gml(i, path)` take all nodes and node attributes (iso3, code, name) from the observed GML, so a sample looks like the observed layer: same 226 countries, isolated ones included. `template=None` gives only the countries with trade, without attributes.
 
 ## Layers (2024)
 
