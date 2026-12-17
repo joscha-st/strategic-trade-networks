@@ -9,6 +9,9 @@ Research question: how do the structure and resilience of the global trade netwo
 - `network_gml/observed/`: the 10 layers for 2024 (directed, weighted; edge weight = trade value in thousand USD), one file `<layer>_2024.gml` per layer. All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes. `layers.csv` lists every layer with industry, stage, HS codes, size and concentration.
 - `docs/`: layer selection (`layer_candidates.md` with the candidate table and scripts, `defense_dataset_selection.md` with `defense_hs22_selection.csv`), null-model proposal (`null_models.md`), metrics (`metrics_talking_points.md`).
 - `build_null_models.ipynb`: fits the DBCM and CReMA null models to every layer, saves 400 samples of each to `network_gml/null_models/` and checks that they keep degrees and strengths on average. Runtime under 1 minute; existing ensembles are kept unless `OVERWRITE = True`.
+- `build_wb_regions.ipynb`: maps every country node to its World Bank region and writes `network_gml/regions_wb.csv`; checks coverage and counts the active countries per region in each layer. Rebuilds offline from the saved API response (`REFETCH = True` queries the API again); runtime of seconds.
+- `network_gml/regions_wb.csv`: one row per node (226), columns `iso3` (key, = node id), `name`, `region_code`, `region` (World Bank, as the API returns them), `source` (`wb` or `manual`), `note` (reason for each manual row). 18 nodes the World Bank does not list (Taiwan `S19` and 17 small territories) have a region assigned by geography (`source = manual`). Four names with an encoding error in the GMLs (BLM, CIV, CUW, TUR) are corrected in the CSV only.
+- `network_gml/regions_wb_raw.json`: raw response of the World Bank country API, `https://api.worldbank.org/v2/country?format=json&per_page=500`, fetched 2026-12-17.
 - `src/null_models.py`: file paths, fitting, sampling and `load_ensemble` for the null-model files.
 - `archive/`: earlier work, see `archive/README.md` (planning documents, the former four-layer networks with their part 1 and robustness notebooks and figures, the first NEMtropy test).
 
@@ -19,11 +22,21 @@ import networkx as nx
 g = nx.read_gml("network_gml/observed/oil_crude_2024.gml")  # DiGraph, edge attribute "weight"
 ```
 
+Load the region mapping (join on the node id, which is the ISO3 code; take region names from the file, don't hard-code them):
+
+```python
+import pandas as pd
+regions = pd.read_csv("network_gml/regions_wb.csv", index_col="iso3")
+region_of = regions["region"].to_dict()  # e.g. nx.set_node_attributes(g, region_of, "region")
+```
+
 ## Null-model ensembles
 
 ```
 network_gml/
 ├── layers.csv
+├── regions_wb.csv                              country → World Bank region
+├── regions_wb_raw.json                         raw World Bank API response
 ├── observed/{layer}_{year}.gml
 └── null_models/
     ├── fits.csv                                fit quality, seed and file per layer and model
