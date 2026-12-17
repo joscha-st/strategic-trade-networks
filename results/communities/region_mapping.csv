@@ -1,0 +1,227 @@
+country,name,region
+ABW,Aruba,LAC
+AFG,Afghanistan,MENAAP
+AGO,Angola,SSA
+AIA,Anguilla,
+ALB,Albania,ECA
+AND,Andorra,ECA
+ARE,United Arab Emirates,MENAAP
+ARG,Argentina,LAC
+ARM,Armenia,ECA
+ASM,American Samoa,EAP
+ATF,Fr. South Antarctic Terr.,
+ATG,Antigua and Barbuda,LAC
+AUS,Australia,EAP
+AUT,Austria,ECA
+AZE,Azerbaijan,ECA
+BDI,Burundi,SSA
+BEL,Belgium,ECA
+BEN,Benin,SSA
+BES,Bonaire,
+BFA,Burkina Faso,SSA
+BGD,Bangladesh,SA
+BGR,Bulgaria,ECA
+BHR,Bahrain,MENAAP
+BHS,Bahamas,LAC
+BIH,Bosnia Herzegovina,ECA
+BLM,Saint BarthÃ©lemy,
+BLR,Belarus,ECA
+BLZ,Belize,LAC
+BMU,Bermuda,NAM
+BOL,Bolivia (Plurinational State of),LAC
+BRA,Brazil,LAC
+BRB,Barbados,LAC
+BRN,Brunei Darussalam,EAP
+BTN,Bhutan,SA
+BWA,Botswana,SSA
+CAF,Central African Rep.,SSA
+CAN,Canada,NAM
+CCK,Cocos Isds,
+CHE,Switzerland,ECA
+CHL,Chile,LAC
+CHN,China,EAP
+CIV,CÃ´te d'Ivoire,SSA
+CMR,Cameroon,SSA
+COD,Dem. Rep. of the Congo,SSA
+COG,Congo,SSA
+COK,Cook Isds,
+COL,Colombia,LAC
+COM,Comoros,SSA
+CPV,Cabo Verde,SSA
+CRI,Costa Rica,LAC
+CUB,Cuba,LAC
+CUW,CuraÃ§ao,LAC
+CXR,Christmas Isds,
+CYM,Cayman Isds,LAC
+CYP,Cyprus,ECA
+CZE,Czechia,ECA
+DEU,Germany,ECA
+DJI,Djibouti,MENAAP
+DMA,Dominica,LAC
+DNK,Denmark,ECA
+DOM,Dominican Rep.,LAC
+DZA,Algeria,MENAAP
+ECU,Ecuador,LAC
+EGY,Egypt,MENAAP
+ERI,Eritrea,SSA
+ESP,Spain,ECA
+EST,Estonia,ECA
+ETH,Ethiopia,SSA
+FIN,Finland,ECA
+FJI,Fiji,EAP
+FLK,Falkland Isds (Malvinas),
+FRA,France,ECA
+FSM,FS Micronesia,EAP
+GAB,Gabon,SSA
+GBR,United Kingdom,ECA
+GEO,Georgia,ECA
+GHA,Ghana,SSA
+GIB,Gibraltar,ECA
+GIN,Guinea,SSA
+GMB,Gambia,SSA
+GNB,Guinea-Bissau,SSA
+GNQ,Equatorial Guinea,SSA
+GRC,Greece,ECA
+GRD,Grenada,LAC
+GRL,Greenland,ECA
+GTM,Guatemala,LAC
+GUM,Guam,EAP
+GUY,Guyana,LAC
+HKG,"China, Hong Kong SAR",EAP
+HND,Honduras,LAC
+HRV,Croatia,ECA
+HTI,Haiti,LAC
+HUN,Hungary,ECA
+IDN,Indonesia,EAP
+IND,India,SA
+IOT,Br. Indian Ocean Terr.,
+IRL,Ireland,ECA
+IRN,Iran,MENAAP
+IRQ,Iraq,MENAAP
+ISL,Iceland,ECA
+ISR,Israel,MENAAP
+ITA,Italy,ECA
+JAM,Jamaica,LAC
+JOR,Jordan,MENAAP
+JPN,Japan,EAP
+KAZ,Kazakhstan,ECA
+KEN,Kenya,SSA
+KGZ,Kyrgyzstan,ECA
+KHM,Cambodia,EAP
+KIR,Kiribati,EAP
+KNA,Saint Kitts and Nevis,LAC
+KOR,Rep. of Korea,EAP
+KWT,Kuwait,MENAAP
+LAO,Lao People's Dem. Rep.,EAP
+LBN,Lebanon,MENAAP
+LBR,Liberia,SSA
+LBY,Libya,MENAAP
+LCA,Saint Lucia,LAC
+LKA,Sri Lanka,SA
+LSO,Lesotho,SSA
+LTU,Lithuania,ECA
+LUX,Luxembourg,ECA
+LVA,Latvia,ECA
+MAC,"China, Macao SAR",EAP
+MAR,Morocco,MENAAP
+MDA,Rep. of Moldova,ECA
+MDG,Madagascar,SSA
+MDV,Maldives,SA
+MEX,Mexico,LAC
+MHL,Marshall Isds,EAP
+MKD,North Macedonia,ECA
+MLI,Mali,SSA
+MLT,Malta,MENAAP
+MMR,Myanmar,EAP
+MNE,Montenegro,ECA
+MNG,Mongolia,EAP
+MNP,N. Mariana Isds,EAP
+MOZ,Mozambique,SSA
+MRT,Mauritania,SSA
+MSR,Montserrat,
+MUS,Mauritius,SSA
+MWI,Malawi,SSA
+MYS,Malaysia,EAP
+NAM,Namibia,SSA
+NCL,New Caledonia,EAP
+NER,Niger,SSA
+NFK,Norfolk Isds,
+NGA,Nigeria,SSA
+NIC,Nicaragua,LAC
+NIU,Niue,
+NLD,Netherlands,ECA
+NOR,Norway,ECA
+NPL,Nepal,SA
+NRU,Nauru,EAP
+NZL,New Zealand,EAP
+OMN,Oman,MENAAP
+PAK,Pakistan,MENAAP
+PAN,Panama,LAC
+PCN,Pitcairn,
+PER,Peru,LAC
+PHL,Philippines,EAP
+PLW,Palau,EAP
+PNG,Papua New Guinea,EAP
+POL,Poland,ECA
+PRK,Dem. People's Rep. of Korea,EAP
+PRT,Portugal,ECA
+PRY,Paraguay,LAC
+PSE,State of Palestine,MENAAP
+PYF,French Polynesia,EAP
+QAT,Qatar,MENAAP
+ROU,Romania,ECA
+RUS,Russian Federation,ECA
+RWA,Rwanda,SSA
+S19,"Taiwan (Other Asia, nes)",EAP
+SAU,Saudi Arabia,MENAAP
+SDN,Sudan,SSA
+SEN,Senegal,SSA
+SGP,Singapore,EAP
+SHN,Saint Helena,
+SLB,Solomon Isds,EAP
+SLE,Sierra Leone,SSA
+SLV,El Salvador,LAC
+SMR,San Marino,ECA
+SOM,Somalia,SSA
+SPM,Saint Pierre and Miquelon,
+SRB,Serbia,ECA
+SSD,South Sudan,SSA
+STP,Sao Tome and Principe,SSA
+SUR,Suriname,LAC
+SVK,Slovakia,ECA
+SVN,Slovenia,ECA
+SWE,Sweden,ECA
+SWZ,Eswatini,SSA
+SXM,Saint Maarten,LAC
+SYC,Seychelles,SSA
+SYR,Syria,MENAAP
+TCA,Turks and Caicos Isds,LAC
+TCD,Chad,SSA
+TGO,Togo,SSA
+THA,Thailand,EAP
+TJK,Tajikistan,ECA
+TKL,Tokelau,
+TKM,Turkmenistan,ECA
+TLS,Timor-Leste,EAP
+TON,Tonga,EAP
+TTO,Trinidad and Tobago,LAC
+TUN,Tunisia,MENAAP
+TUR,TÃ¼rkiye,ECA
+TUV,Tuvalu,EAP
+TZA,United Rep. of Tanzania,SSA
+UGA,Uganda,SSA
+UKR,Ukraine,ECA
+URY,Uruguay,LAC
+USA,USA,NAM
+UZB,Uzbekistan,ECA
+VCT,Saint Vincent and the Grenadines,LAC
+VEN,Venezuela,LAC
+VGB,Br. Virgin Isds,LAC
+VNM,Viet Nam,EAP
+VUT,Vanuatu,EAP
+WLF,Wallis and Futuna Isds,
+WSM,Samoa,EAP
+YEM,Yemen,MENAAP
+ZAF,South Africa,SSA
+ZMB,Zambia,SSA
+ZWE,Zimbabwe,SSA
