@@ -1,0 +1,11 @@
+layer,industry,N active,L,density (all nodes),density (active),value (bn USD),k_in = 0,k_out = 0,undef. c_in,undef. c_out,"undef. c_cyc, c_mid"
+all_goods,baseline,226,28909,0.568515,0.568515,22944.5,0,0,0,0,0
+oil_crude,oil,167,1243,0.0244444,0.044838,1324.23,25,31,64,66,56
+oil_refined,oil,225,9278,0.182458,0.184087,883.643,0,10,1,19,10
+semi_polysilicon,semiconductors,113,595,0.0117011,0.0470133,3.61361,1,52,41,68,53
+semi_wafers,semiconductors,158,1578,0.0310324,0.0636136,17.8328,4,70,41,86,75
+semi_equipment,semiconductors,198,3130,0.0615536,0.0802441,127.398,5,41,31,78,48
+semi_chips,semiconductors,226,9431,0.185467,0.185467,988.674,2,4,12,14,6
+semi_upstream,semiconductors,205,3410,0.06706,0.0815399,148.845,6,45,30,81,52
+def_military,defense,205,3035,0.0596853,0.0725729,20.1122,4,55,29,85,59
+def_ammunition_explosives,defense,211,3141,0.0617699,0.0708869,22.7563,1,81,29,106,83
