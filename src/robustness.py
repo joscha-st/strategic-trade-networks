@@ -241,7 +241,8 @@ def proportional_sampler(layer: str):
 
     Links as in the DBCM; the value of a link is exponential with mean E_ij / p_ij, so that
     degrees and strengths are kept on average as in CReMA. Only the rule that spreads the
-    trade totals over the links differs (degree-corrected gravity form, Cimini et al. 2015).
+    trade totals over the links differs: the rule of Cimini et al. (2015, eq. 4), fitted without
+    self-loops, with exponential values as in CReMB (Parisi et al. 2020).
     """
     W, fit = load_observed(layer)[2], load_fit(layer, "dbcm")
     P = link_probabilities(fit["x"], fit["y"])
