@@ -16,6 +16,7 @@ venv/
 
 # temporary works
 tmp.ipynb
+work/
 
 # Claude Code personal settings
 .claude/settings.local.json

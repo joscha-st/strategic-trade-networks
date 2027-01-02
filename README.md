@@ -9,8 +9,13 @@ Research question: how do the structure and resilience of the global trade netwo
 - `network_gml/observed/`: the 10 layers for 2024 (directed, weighted; edge weight = trade value in thousand USD), one file `<layer>_2024.gml` per layer. All layers share the same 226 country nodes; countries without trade in a layer are isolated nodes. `layers.csv` lists every layer with industry, stage, HS codes, size and concentration.
 - `docs/`: layer selection (`layer_candidates.md` with the candidate table and scripts, `defense_dataset_selection.md` with `defense_hs22_selection.csv`), null-model proposal (`null_models.md`), metrics (`metrics_talking_points.md`).
 - `build_null_models.ipynb`: fits the DBCM and CReMA null models to every layer, saves 400 samples of each to `network_gml/null_models/` and checks that they keep degrees and strengths on average. Runtime under 1 minute; existing ensembles are kept unless `OVERWRITE = True`.
+- `build_wb_regions.ipynb`: maps every country node to its World Bank region and writes `network_gml/regions_wb.csv`; checks coverage and counts the active countries per region in each layer. Rebuilds offline from the saved API response (`REFETCH = True` queries the API again); runtime of seconds.
+- `network_gml/regions_wb.csv`: one row per node (226), columns `iso3` (key, = node id), `name`, `region_code`, `region` (World Bank, as the API returns them), `source` (`wb` or `manual`), `note` (reason for each manual row). 18 nodes the World Bank does not list (Taiwan `S19` and 17 small territories) have a region assigned by geography (`source = manual`). Four names with an encoding error in the GMLs (BLM, CIV, CUW, TUR) are corrected in the CSV only.
+- `network_gml/regions_wb_raw.json`: raw response of the World Bank country API, `https://api.worldbank.org/v2/country?format=json&per_page=500`, fetched 2026-12-17.
+- `analysis_global_structure.ipynb`: part A, global structure of the layers (heterogeneity, reciprocity, assortativity, directed clustering, bow-tie, Theil concentration by region, `semi_upstream` against its components). Binary metrics are tested against the DBCM; weighted metrics against both CReMA and the proportional model, and a weighted deviation is interpreted only if it is significant in the same direction against both (as in part D). Functions in `src/global_structure.py`; tables in `results/global_structure/`, figures in `figures/global_structure/`. Runtime about 3 minutes, no cache.
 - `analysis_communities.ipynb`: part C, communities against the null models, with report text. Tables in `results/communities/`, figures in `figures/communities/`.
 - `analysis_robustness.ipynb`: part D, exporter attack measured on the importers, comparison with two weighted null models, critical countries per production stage, redundancy, substitution and scenarios, with report text (section 11). Tables in `results/robustness/`, figures in `figures/robustness/`. Runtime under 1 minute with the committed cache (`null_samples.csv`, `scc_dbcm.csv`, `random_failure.csv` and their `.key` files), about 4 minutes without; a change in `src/robustness.py` or in the null-model files triggers the recomputation.
+- `src/global_structure.py`: functions of part A: the metrics, the null-model loop, the significance table (p-values, Benjamini–Hochberg, robust flag), the figures and `validate()`, the 188 checks of the metric functions.
 - `src/robustness.py`: functions of part D, including the proportional null model (same links and strengths as CReMA, importers buy in proportion to exporter size).
 - `network_gml/sensitivity/`: `def_military` without drones (8806), used as a check in part D.
 - `src/null_models.py`: file paths, fitting, sampling and `load_ensemble` for the null-model files.
@@ -23,11 +28,21 @@ import networkx as nx
 g = nx.read_gml("network_gml/observed/oil_crude_2024.gml")  # DiGraph, edge attribute "weight"
 ```
 
+Load the region mapping (join on the node id, which is the ISO3 code; take region names from the file, don't hard-code them):
+
+```python
+import pandas as pd
+regions = pd.read_csv("network_gml/regions_wb.csv", index_col="iso3")
+region_of = regions["region"].to_dict()  # e.g. nx.set_node_attributes(g, region_of, "region")
+```
+
 ## Null-model ensembles
 
 ```
 network_gml/
 ├── layers.csv
+├── regions_wb.csv                              country → World Bank region
+├── regions_wb_raw.json                         raw World Bank API response
 ├── observed/{layer}_{year}.gml
 └── null_models/
     ├── fits.csv                                fit quality, seed and file per layer and model
@@ -38,7 +53,7 @@ network_gml/
     └── crema/{layer}_{year}_crema_n400.npz     400 samples (links + values in thousand USD)
 ```
 
-DBCM samples are for binary metrics, CReMA samples for weighted metrics (see `docs/null_models.md`). The `.npz` files are the shared ensemble: everyone uses the committed files rather than regenerating them. Check your copy with `cd network_gml/null_models && shasum -a 256 -c SHA256SUMS`.
+DBCM samples are for binary metrics, CReMA samples for weighted metrics (see `docs/null_models.md`). Weighted results are also checked against the **proportional model** (`src/robustness.py`): same links as the DBCM and same strengths on average as CReMA, but importers buy from exporters in proportion to their size, $\langle w_{ij}\rangle = a_i b_j$. It is needed because CReMA's mean link value $1/(\beta^{out}_i+\beta^{in}_j)$ makes small importers buy about the same from every supplier and concentrates the big exporters' sales on the biggest importers (all goods: 60% of China's exports go to the USA in CReMA, 13% in the data). Its samples are not stored; `proportional_sampler` draws them on the fly, with a fixed seed per layer and sample, so parts A and D use the same 400 samples. The `.npz` files are the shared ensemble: everyone uses the committed files rather than regenerating them. Check your copy with `cd network_gml/null_models && shasum -a 256 -c SHA256SUMS`.
 
 ```python
 from src.null_models import load_ensemble
@@ -46,6 +61,12 @@ ens = load_ensemble("oil_crude", "crema")  # or "dbcm"
 g0 = ens.to_digraph(0)                     # sample 0 as nx.DiGraph, nodes and attributes as observed
 A0 = ens.matrix(0)                         # sample 0 as dense array, node order ens.nodes
 ens.marginals()["s_out"]                   # out-strengths of all samples, shape (400, N)
+```
+
+```python
+from src.robustness import proportional_sampler
+draw = proportional_sampler("oil_crude")   # proportional model
+W0 = draw(0)                               # sample 0 as dense array, node order ens.nodes; same values on every call
 ```
 
 The files store only the countries with trade in the layer (`ens.nodes`, the index order of `matrix` and `marginals`). `ens.to_digraph(i)` and `ens.to_gml(i, path)` take all nodes and node attributes (iso3, code, name) from the observed GML, so a sample looks like the observed layer: same 226 countries, isolated ones included. `template=None` gives only the countries with trade, without attributes.

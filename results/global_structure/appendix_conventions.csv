@@ -1,0 +1,61 @@
+convention,layer,metric,z main,z alternative
+strength assortativity: Spearman vs raw Pearson,all_goods,"str_assort out,in",+5.18*† / +3.54*†,+0.08 / -0.15
+strength assortativity: Spearman vs raw Pearson,oil_crude,"str_assort out,in",+8.06*† / +7.82*†,+1.59 / +1.87
+strength assortativity: Spearman vs raw Pearson,oil_refined,"str_assort out,in",+7.65*† / +6.88*†,-0.00 / +0.20
+strength assortativity: Spearman vs raw Pearson,semi_polysilicon,"str_assort out,in",+6.01*† / +5.36*†,+0.21 / +0.20
+strength assortativity: Spearman vs raw Pearson,semi_wafers,"str_assort out,in",+8.99*† / +7.92*†,-0.19 / -0.24
+strength assortativity: Spearman vs raw Pearson,semi_equipment,"str_assort out,in",+8.42*† / +7.82*†,-0.25 / -0.36
+strength assortativity: Spearman vs raw Pearson,semi_chips,"str_assort out,in",+7.81*† / +6.47*†,-0.25 / -0.50
+strength assortativity: Spearman vs raw Pearson,semi_upstream,"str_assort out,in",+8.76*† / +8.60*†,-0.21 / -0.33
+strength assortativity: Spearman vs raw Pearson,def_military,"str_assort out,in",+4.43*† / +3.70*†,-0.07 / -0.07
+strength assortativity: Spearman vs raw Pearson,def_ammunition_explosives,"str_assort out,in",+6.99*† / +5.90*†,+0.34 / +0.43
+strength assortativity: Spearman vs raw Pearson,all_goods,"str_assort out,out",+4.88*† / +3.60*†,+0.14 / -0.06
+strength assortativity: Spearman vs raw Pearson,oil_crude,"str_assort out,out",+3.75*† / +3.54*†,+0.74 / +0.74
+strength assortativity: Spearman vs raw Pearson,oil_refined,"str_assort out,out",+8.94*† / +7.85*†,+0.11 / +0.22
+strength assortativity: Spearman vs raw Pearson,semi_polysilicon,"str_assort out,out",+5.10*† / +4.73*†,-0.25 / -0.19
+strength assortativity: Spearman vs raw Pearson,semi_wafers,"str_assort out,out",+8.37*† / +7.77*†,+0.08 / +0.08
+strength assortativity: Spearman vs raw Pearson,semi_equipment,"str_assort out,out",+8.39*† / +7.80*†,-0.55 / -0.64
+strength assortativity: Spearman vs raw Pearson,semi_chips,"str_assort out,out",+6.96*† / +5.64*†,-0.29 / -0.49
+strength assortativity: Spearman vs raw Pearson,semi_upstream,"str_assort out,out",+8.76*† / +9.30*†,-0.46 / -0.56
+strength assortativity: Spearman vs raw Pearson,def_military,"str_assort out,out",+4.33*† / +4.18*†,-0.08 / -0.09
+strength assortativity: Spearman vs raw Pearson,def_ammunition_explosives,"str_assort out,out",+8.17*† / +7.18*†,+0.51 / +0.60
+strength assortativity: Spearman vs raw Pearson,all_goods,"str_assort in,in",+4.37*† / +2.37*†,+0.08 / -0.13
+strength assortativity: Spearman vs raw Pearson,oil_crude,"str_assort in,in",-5.43*† / -5.41*†,-1.83 / -2.12
+strength assortativity: Spearman vs raw Pearson,oil_refined,"str_assort in,in",+4.79*† / +4.10*†,-0.17 / +0.07
+strength assortativity: Spearman vs raw Pearson,semi_polysilicon,"str_assort in,in",+6.79*† / +6.22*†,+1.28 / +1.34
+strength assortativity: Spearman vs raw Pearson,semi_wafers,"str_assort in,in",+8.52*† / +7.70*†,+0.13 / +0.16
+strength assortativity: Spearman vs raw Pearson,semi_equipment,"str_assort in,in",+6.69*† / +6.21*†,-0.01 / -0.07
+strength assortativity: Spearman vs raw Pearson,semi_chips,"str_assort in,in",+6.24*† / +4.84*†,-0.13 / -0.32
+strength assortativity: Spearman vs raw Pearson,semi_upstream,"str_assort in,in",+7.71*† / +7.15*†,+0.05 / -0.04
+strength assortativity: Spearman vs raw Pearson,def_military,"str_assort in,in",+3.31*† / +2.80*†,+0.74 / +0.89
+strength assortativity: Spearman vs raw Pearson,def_ammunition_explosives,"str_assort in,in",+5.35*† / +3.78*†,+0.64 / +0.85
+strength assortativity: Spearman vs raw Pearson,all_goods,"str_assort in,out",+4.78*† / +3.38*†,+0.08 / -0.15
+strength assortativity: Spearman vs raw Pearson,oil_refined,"str_assort in,out",+3.49*† / +2.89*†,-0.20 / -0.05
+strength assortativity: Spearman vs raw Pearson,semi_polysilicon,"str_assort in,out",+5.31*† / +5.01*†,+0.28 / +0.41
+strength assortativity: Spearman vs raw Pearson,semi_wafers,"str_assort in,out",+7.95*† / +7.45*†,+0.04 / +0.06
+strength assortativity: Spearman vs raw Pearson,semi_equipment,"str_assort in,out",+6.33*† / +5.99*†,-0.32 / -0.44
+strength assortativity: Spearman vs raw Pearson,semi_chips,"str_assort in,out",+5.79*† / +4.75*†,-0.25 / -0.52
+strength assortativity: Spearman vs raw Pearson,semi_upstream,"str_assort in,out",+7.20*† / +7.05*†,-0.23 / -0.38
+strength assortativity: Spearman vs raw Pearson,def_military,"str_assort in,out",+3.33*† / +2.86*†,+1.22 / +1.62
+strength assortativity: Spearman vs raw Pearson,def_ammunition_explosives,"str_assort in,out",+6.89*† / +5.42*†,+0.62 / +0.84
+binary clustering: defined countries vs zero convention,all_goods,C in,-2.61*,-2.61
+binary clustering: defined countries vs zero convention,semi_wafers,C in,-4.70*,-1.95
+binary clustering: defined countries vs zero convention,semi_wafers,C out,-3.31*,-1.87
+binary clustering: defined countries vs zero convention,semi_equipment,C out,-5.61*,-2.21
+binary clustering: defined countries vs zero convention,semi_chips,C out,-2.24*,+0.21
+binary clustering: defined countries vs zero convention,oil_crude,C cyc,+1.24,+3.38*
+binary clustering: defined countries vs zero convention,semi_wafers,C cyc,-3.41*,-0.53
+binary clustering: defined countries vs zero convention,semi_equipment,C cyc,-2.63*,+2.01
+binary clustering: defined countries vs zero convention,semi_chips,C cyc,-0.69,+2.63*
+binary clustering: defined countries vs zero convention,semi_upstream,C cyc,-3.13*,+2.12
+binary clustering: defined countries vs zero convention,def_ammunition_explosives,C cyc,-4.47*,-1.63
+binary clustering: defined countries vs zero convention,oil_crude,C mid,+0.19,+3.33*
+binary clustering: defined countries vs zero convention,oil_refined,C mid,+1.31,+2.82*
+binary clustering: defined countries vs zero convention,semi_equipment,C mid,-2.67*,+2.62*
+binary clustering: defined countries vs zero convention,semi_chips,C mid,-3.22*,+2.22*
+binary clustering: defined countries vs zero convention,semi_upstream,C mid,-3.83*,+2.32*
+binary clustering: defined countries vs zero convention,def_military,C mid,-0.51,+3.01*
+binary clustering: defined countries vs zero convention,def_ammunition_explosives,C mid,-1.28,+2.11*
+binary clustering: defined countries vs zero convention,semi_equipment,C tot,-5.09*,-1.37
+binary clustering: defined countries vs zero convention,semi_upstream,C tot,-5.07*,-1.18
+binary clustering: defined countries vs zero convention,def_ammunition_explosives,C tot,-3.62*,-2.02

@@ -1,0 +1,25 @@
+metric,semi_polysilicon,semi_wafers,semi_equipment,semi_upstream,verdict,significant
+T exp,2.33709,2.26177,2.7954,2.75162,follows equipment,–
+T imp,2.47548,2.33204,3.0257,2.94027,follows equipment,–
+between share exp,0.284805,0.445522,0.374278,0.384608,follows equipment,–
+between share imp,0.590136,0.530987,0.416564,0.422416,follows equipment,–
+"rho weighted, CReMA",0.0536771,0.203501,0.0798614,0.102895,follows equipment,none
+"z Cw in, CReMA",-0.27809,-1.44695,-1.48331,-1.75198,differs from all,none
+"z Cw out, CReMA",0.0303428,-0.65258,-0.217223,-0.395021,follows equipment,none
+"z Cw cycle, CReMA",-0.781544,-1.01765,-0.916475,-1.16021,differs from all,none
+"z Cw middleman, CReMA",-0.431436,-1.31867,-0.92194,-1.21519,within the range,none
+"z r_s(out,in), CReMA",6.01447,8.99336,8.4182,8.7611,within the range,"Polysilicon, Wafers, Chip equipment, Chip inputs (combined)"
+"rho weighted, proportional",0.0622767,0.175156,0.0765205,0.100518,follows equipment,none
+"z Cw in, proportional",-0.440015,-1.33125,-1.56185,-1.64925,differs from all,none
+"z Cw out, proportional",0.409623,-0.643784,-0.259363,-0.462703,within the range,none
+"z Cw cycle, proportional",-0.485801,-1.07809,-0.650894,-1.00485,within the range,none
+"z Cw middleman, proportional",-0.544269,-1.46447,-1.30174,-1.59313,differs from all,none
+"z r_s(out,in), proportional",5.363,7.92491,7.82399,8.60267,differs from all,"Polysilicon, Wafers, Chip equipment, Chip inputs (combined)"
+z r_b,4.6007,8.41018,7.5851,8.94722,differs from all,"Polysilicon, Wafers, Chip equipment, Chip inputs (combined)"
+z C in,-0.428601,-4.69697,-2.45876,-2.08131,follows equipment,Wafers
+z C out,-0.682183,-3.31332,-5.61078,-6.44226,differs from all,"Wafers, Chip equipment, Chip inputs (combined)"
+z C cycle,-1.762,-3.40567,-2.63408,-3.12722,within the range,"Wafers, Chip equipment, Chip inputs (combined)"
+z C middleman,-0.929636,-2.34231,-2.66687,-3.82878,differs from all,"Chip equipment, Chip inputs (combined)"
+z SCC share,-0.180651,1.33218,5.06655,5.08355,differs from all,"Chip equipment, Chip inputs (combined)"
+"density, active (by construction)",0.0470133,0.0636136,0.0802441,0.0815399,context only,–
+SCC share (by construction),0.451327,0.506329,0.767677,0.75122,context only,–

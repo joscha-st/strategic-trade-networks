@@ -17,6 +17,12 @@ Because the binary part of (b) *is* (a), one fitted model serves every metric. F
 - *Exponential distribution.* In (b), the value of an existing link $i\to j$ is exponentially distributed with link-specific mean $1/(\beta^{\mathrm{out}}_i+\beta^{\mathrm{in}}_j)$ [3]. This is the maximum-entropy distribution for a non-negative continuous value with a given mean [3], not an assumption about the data. Since the means differ widely between links, the resulting distribution of all link values can still be heavy-tailed. It is unrelated to the exponential *family* above.
 - *Fitness.* A node "mass" (for example GDP or strength) assumed to determine link probabilities, e.g. $p_{ij}=zs_is_j/(1+zs_is_j)$; it is used when degrees are unknown [1, 5]. Our proposal uses the observed degrees directly and needs no fitness. It is unrelated to the Fitness of economic complexity [6].
 
+**A second weighted model: (c) the proportional model** (`src/robustness.py`, `proportional_sampler`, written for part D).
+- *Why.* In (b) the two parameters of a link are added, $\langle w_{ij}\rangle\propto1/(\beta^{\mathrm{out}}_i+\beta^{\mathrm{in}}_j)$, so the larger one (the smaller country) sets the value. A small importer then buys about the same amount from every supplier, and the big exporters reach their totals only through the few biggest importers. In `all_goods`, CReMA sends 60% of China's exports to the USA, against 13% in the data (`analysis_robustness.ipynb` §3). A CReMA z-score of a metric that depends on who trades with whom can partly reflect this pattern.
+- *What.* Links as in (a), so the same as in (b). The expected flow is proportional to exporter size times importer size, $\langle w_{ij}\rangle=a_ib_j$ ($i\ne j$), with $a_i, b_j$ fitted by iterative proportional fitting so that every observed out- and in-strength is matched. Given a link, the value is exponential with mean $a_ib_j/p_{ij}$, so degrees and strengths are kept on average, as in (b). Only the rule that spreads a country's totals over its links differs.
+- *Source.* The weight rule is that of [5] (eq. 4, $w_{ij}=s^{\mathrm{out}}_is^{\mathrm{in}}_j/(Wp_{ij})$ on a link, so $\langle w_{ij}\rangle=s^{\mathrm{out}}_is^{\mathrm{in}}_j/W$), adapted: DBCM links instead of fitness-based ones, random exponential values instead of fixed ones, and a fit without self-loops instead of the plain product.
+- *Use.* (c) is a check alongside (b), not a replacement (section 5). A weighted deviation is interpreted only if it is significant in the same direction against (b) and (c). Parts A and D both use this rule. Samples are not stored; `proportional_sampler(layer)` draws sample $i$ with seed `[42, crc32(layer), i]`.
+
 ## 2. Optional lower step: N2
 
 **What it is.** N2 keeps each country's degrees and fills the links with the observed trade values in random order. Countries' strengths are therefore *not* fixed.
@@ -48,6 +54,15 @@ Because the binary part of (b) *is* (a), one fitted model serves every metric. F
 3. On the samples, the average degrees and strengths are close to the observed ones, and z-scores are stable when the number of samples doubles [2].
 4. Rescaling the unit (k USD → USD) leaves the CReMA z-scores unchanged.
 
+**Proportional model (c).** Run on 2026-12-29 on all ten layers with samples $i=0,\dots,399$, the samples parts A and D use.
+
+5. *Fit.* $a_ib_j$ matches every observed out- and in-strength; the largest error is $1.7\cdot10^{-10}$ of the layer's total value $W$. The diagonal is 0.
+6. *Strengths on the samples.* For countries with at least 0.1% of $W$, the largest relative error of the mean strength over the 400 samples is 0.03–0.15 per layer (CReMA: 0.03–0.17). The largest standardised error $|\langle s_i\rangle-s_i|/(\sigma_i/\sqrt{400})$ is 2.9–3.8 in seven layers, about as for CReMA (2.7–3.9 in all ten). It exceeds 4 in four country–side pairs (`semi_wafers`, `semi_equipment`, `semi_upstream`; at most 5.6). These are very small countries (about $10^{-8}$ of $W$) whose sampled strength is strongly skewed, because their expected flows sit on links with small $p_{ij}$. With 4,000 samples the maximum falls to 2.4–3.5 in the layers checked (`semi_wafers`, `semi_equipment`, `semi_chips`). This is sampling noise, as expected, since $\langle w_{ij}\rangle=a_ib_j$ holds exactly.
+7. *Spread.* The median coefficient of variation of the top-10 exporters' sampled strengths is 0.17–0.67 per layer (CReMA: 0.20–0.50).
+8. *Tails.* Dividing by $p_{ij}$ creates no extreme values: links with $p_{ij}<0.1$ carry at most 2.3% of the expected trade, and the largest link of a sample (median over samples) is 0.50–1.33 times the largest observed flow (CReMA: 0.83–3.75).
+9. *Node order and form.* The node order equals that of the observed layer, the DBCM fit and the CReMA ensemble (`ens.nodes`). Every sample has a zero diagonal and no negative value.
+10. *Deterministic samples.* `proportional_sampler(layer)(i)` returns the same matrix on every call and in a new sampler.
+
 ## 5. Limitations
 
 - **Strengths-only models are not tested on our layers;** they are left out on the evidence of [10, 11].
@@ -55,7 +70,9 @@ Because the binary part of (b) *is* (a), one fitted model serves every metric. F
 - **Single-commodity layers may show little structure.** Most single-commodity layers of a production network show no significant triadic motif, while the aggregate network does [14].
 - **Dense layers leave the null models little room.** In the all-goods layer almost every pair trades, so small z-scores there do not mean "no structure".
 - **One school.** Nearly all methods papers come from one group of authors; outside it, the uptake found is mostly in reconstructing networks from partial data [15].
-- **Existing results.** Part A currently uses N1 (value reshuffle) and N2 V1. Adopting this proposal means rerunning it against (a) and (b).
+- **The proportional model (c) is not maximum-entropy.** Its rule $\langle w_{ij}\rangle=a_ib_j$ is a chosen formula, whereas the exponential weights of (b) follow from maximum entropy [3]. This is why (c) is a check alongside (b), not a replacement.
+- **Both weighted models draw exponential values.** Observed trade values span many more orders of magnitude, so neither model reproduces their spread; metrics sensitive to it (e.g. weighted clustering) must be read with this in mind (`analysis_global_structure.ipynb` §6).
+- **Existing results.** Part A (`analysis_global_structure.ipynb`) tests binary metrics against (a) and weighted metrics against (b) and (c).
 
 ## 6. Out of scope
 
@@ -93,6 +110,7 @@ In order of first citation. **Check tags:** `(Claude) verified: abstract / full 
 5. Cimini, Squartini, Garlaschelli & Gabrielli (2015). Systemic risk analysis on reconstructed economic and financial networks. *Sci. Rep.* 5, 15758. [doi](https://doi.org/10.1038/srep15758) · 202 cit.
    - §3: the method labelled "Cimi" in [15]. `verified`
    - §1: example of the fitness ansatz. `(Claude) unverified`
+   - §1: weight rule of the proportional model (c): given a link, $w_{ij}=s^{\mathrm{out}}_is^{\mathrm{in}}_j/(Wp_{ij})$ (eq. 4), so $\langle w_{ij}\rangle=s^{\mathrm{out}}_is^{\mathrm{in}}_j/W$ and the strengths are kept on average; applied to the World Trade Web (year 2000). The paper calls the method the fitness-induced configuration model (FiCM), not a gravity model. `(Claude) verified: full text (arXiv v2)`
 6. Tacchella, Cristelli, Caldarelli, Gabrielli & Pietronero (2012). A new metrics for countries' fitness and products' complexity. *Sci. Rep.* 2, 723. [doi](https://doi.org/10.1038/srep00723) · 768 cit.
    - §6: nonlinear Fitness–Complexity metric, the alternative to [24]. `(Claude) verified: abstract`
    - §1: "Fitness" in economic complexity, a different concept. `(Claude) verified: abstract`
